@@ -6,42 +6,30 @@
     <title>Morocco Ritual | 奢華身體護膚油</title>
     <meta name="description" content="Morocco Ritual 奢華身體護膚油，融合摩洛哥堅果油與刺梨籽油，為肌膚帶來極致滋養與光采。">
 
-    <!-- Tailwind CSS via CDN -->
-    <script src="https://cdn.tailwindcss.com"></script>
+    <!--
+        Tailwind CSS v2 pre-built stylesheet — no JavaScript required.
+        This ensures the page renders correctly in environments that block scripts
+        (e.g. htmlpreview.github.io).
+    -->
+    <link href="https://unpkg.com/tailwindcss@2/dist/tailwind.min.css" rel="stylesheet">
 
-    <!-- Google Fonts: Playfair Display (serif headings) + Cormorant Garamond (alt serif) + Inter (body) -->
+    <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
 
-    <!-- Tailwind custom token extensions -->
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        cream:   { 50:'#FDFAF5', 100:'#F8F3EA', 200:'#F0E8D5', 300:'#E8DCC0' },
-                        gold:    { 100:'#E8D5A3', 200:'#D4B97A', 300:'#C9A96E', 400:'#B8924A', 500:'#9A7A3A', 600:'#7D6230' },
-                        charcoal:{ 100:'#6B6B6B', 200:'#4A4A4A', 300:'#2C2C2C', 400:'#1A1A1A' },
-                        forest:  { 100:'#4A7A68', 200:'#3D6557', 300:'#2D4A3E', 400:'#1E3329' }
-                    },
-                    fontFamily: {
-                        serif:     ['Playfair Display','Georgia','serif'],
-                        'serif-alt':['Cormorant Garamond','Georgia','serif'],
-                        sans:      ['Inter','system-ui','sans-serif']
-                    }
-                }
-            }
-        }
-    </script>
-
     <style>
-        /* ── Global ── */
-        * { box-sizing: border-box; }
+        /* ── Reset / base ── */
+        *, *::before, *::after { box-sizing: border-box; }
         html { scroll-behavior: smooth; }
-        body { background-color:#FDFAF5; color:#2C2C2C; }
+        body { background-color: #FDFAF5; color: #2C2C2C; }
 
-        /* ── Thin gold horizontal rule used throughout ── */
+        /* ── Font-family overrides (Tailwind v2 defaults lack these faces) ── */
+        .font-serif     { font-family: 'Playfair Display', Georgia, serif; }
+        .font-serif-alt { font-family: 'Cormorant Garamond', Georgia, serif; }
+        .font-sans      { font-family: 'Inter', system-ui, sans-serif; }
+
+        /* ── Thin gold rule ── */
         .gold-line {
             display: inline-block;
             width: 48px; height: 1px;
@@ -49,7 +37,7 @@
             vertical-align: middle;
         }
 
-        /* ── Hero gradient background (replace with real photo when ready) ── */
+        /* ── Hero ── */
         .hero-bg {
             background: linear-gradient(135deg, #1E3329 0%, #2D4A3E 30%, #3D6557 55%, #B8924A 85%, #9A7A3A 100%);
         }
@@ -60,7 +48,7 @@
                 rgba(184,146,74,.3) 100%);
         }
 
-        /* ── Sticky nav glass effect ── */
+        /* ── Sticky nav glass ── */
         .nav-glass {
             background: rgba(253,250,245,.96);
             backdrop-filter: blur(14px);
@@ -68,7 +56,7 @@
             box-shadow: 0 1px 0 rgba(201,169,110,.15);
         }
 
-        /* ── Benefit card ── */
+        /* ── Benefit cards ── */
         .benefit-card {
             border: 1px solid rgba(201,169,110,.18);
             transition: border-color .3s ease, box-shadow .3s ease, transform .3s ease;
@@ -79,26 +67,26 @@
             transform: translateY(-4px);
         }
 
-        /* ── Quantity +/− buttons ── */
+        /* ── Quantity buttons ── */
         .qty-btn {
-            width:40px; height:40px;
-            display:flex; align-items:center; justify-content:center;
-            border:1px solid #C9A96E;
-            color:#C9A96E;
-            font-size:1.25rem;
+            width: 40px; height: 40px;
+            display: flex; align-items: center; justify-content: center;
+            border: 1px solid #C9A96E;
+            color: #C9A96E;
+            font-size: 1.25rem;
             transition: background .2s ease, color .2s ease, transform .15s ease;
-            cursor:pointer;
-            background:transparent;
-            user-select:none;
+            cursor: pointer;
+            background: transparent;
+            user-select: none;
         }
-        .qty-btn:hover:not(:disabled) { background:#2D4A3E; color:#F0E8D5; border-color:#2D4A3E; }
-        .qty-btn:active:not(:disabled) { transform:scale(.93); }
-        .qty-btn:disabled { opacity:.3; cursor:not-allowed; }
+        .qty-btn:hover:not(:disabled) { background: #2D4A3E; color: #F0E8D5; border-color: #2D4A3E; }
+        .qty-btn:active:not(:disabled) { transform: scale(.93); }
+        .qty-btn:disabled { opacity: .3; cursor: not-allowed; }
 
-        /* ── LINE checkout button ── */
+        /* ── LINE button ── */
         .line-btn {
             background: linear-gradient(135deg, #2D4A3E 0%, #1E3329 100%);
-            color:#fff;
+            color: #fff;
             transition: background .3s ease, box-shadow .3s ease, transform .2s ease;
             box-shadow: 0 4px 20px rgba(45,74,62,.28);
         }
@@ -107,32 +95,55 @@
             box-shadow: 0 8px 32px rgba(45,74,62,.42);
             transform: translateY(-2px);
         }
-        .line-btn:active { transform:translateY(0); }
+        .line-btn:active { transform: translateY(0); }
 
         /* ── Scroll-reveal ── */
         .reveal {
-            opacity:0;
-            transform:translateY(28px);
+            opacity: 0;
+            transform: translateY(28px);
             transition: opacity .75s ease, transform .75s ease;
         }
-        .reveal.visible {
-            opacity:1;
-            transform:translateY(0);
-        }
+        .reveal.visible { opacity: 1; transform: translateY(0); }
 
-        /* ── Product card gradient ── */
+        /* ── Product card ── */
         .product-card {
             background: linear-gradient(145deg, #FDFAF5 0%, #F0E8D5 100%);
             border: 1px solid rgba(201,169,110,.22);
         }
 
-        /* ── Total price shimmer on change ── */
+        /* ── Total price flash animation ── */
         @keyframes priceFlash {
-            0%   { color:#B8924A; }
-            30%  { color:#C9A96E; }
-            100% { color:#B8924A; }
+            0%   { color: #B8924A; }
+            30%  { color: #C9A96E; }
+            100% { color: #B8924A; }
         }
         .price-flash { animation: priceFlash .4s ease; }
+
+        /* ── Nav CTA button ── */
+        .nav-cta {
+            color: #C9A96E;
+            border: 1px solid #C9A96E;
+            transition: background .3s, color .3s;
+        }
+        .nav-cta:hover { background: #C9A96E; color: #1A1A1A; }
+
+        /* ── Footer links ── */
+        .footer-link { color: rgba(240,232,213,.45); transition: color .2s; }
+        .footer-link:hover { color: #C9A96E; }
+
+        /* ── Scroll cue bounce ── */
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50%       { transform: translateY(6px); }
+        }
+        .scroll-cue { animation: bounce 2s infinite; }
+
+        /* ── Mobile menu hidden by default ── */
+        .mobile-hidden { display: none; }
+
+        /* ── Responsive grid fix for product card image minimum height ── */
+        .product-img-area { min-height: 380px; }
+        @media (min-width: 768px) { .product-img-area { min-height: 420px; } }
     </style>
 </head>
 
@@ -141,29 +152,25 @@
 <!-- ══════════════════════════════════════════════
      NAVIGATION
 ══════════════════════════════════════════════ -->
-<nav id="navbar" class="fixed top-0 inset-x-0 z-50 transition-all duration-300">
+<nav id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300">
     <div class="max-w-6xl mx-auto px-5 py-5 flex items-center justify-between">
 
         <!-- Logo wordmark -->
-        <!-- CUSTOMIZE: swap the wordmark block for <img src="logo.svg" alt="Morocco Ritual" class="h-9"> -->
-        <a href="#" class="flex flex-col leading-none">
-            <span id="logo-main" class="font-serif text-xl tracking-[.22em]" style="color:#F0E8D5;">MOROCCO</span>
-            <span id="logo-sub"  class="font-sans text-[9px] tracking-[.42em] mt-[-2px]" style="color:#C9A96E;">RITUAL</span>
+        <!-- CUSTOMIZE: replace with <img src="logo.svg" alt="Morocco Ritual" class="h-9"> -->
+        <a href="#" class="flex flex-col leading-none" style="text-decoration:none;">
+            <span id="logo-main" class="font-serif" style="color:#F0E8D5; font-size:1.2rem; letter-spacing:.22em;">MOROCCO</span>
+            <span id="logo-sub"  class="font-sans"  style="color:#C9A96E; font-size:9px; letter-spacing:.42em; margin-top:-2px;">RITUAL</span>
         </a>
 
         <!-- Desktop links -->
-        <div class="hidden md:flex items-center gap-8">
-            <a id="nav-link-1" href="#benefits" class="font-sans text-sm tracking-widest transition-colors" style="color:#F0E8D5; letter-spacing:.15em;">成分功效</a>
-            <a id="nav-link-2" href="#purchase" class="font-sans text-sm tracking-widest transition-colors" style="color:#F0E8D5; letter-spacing:.15em;">立即購買</a>
-            <a href="#purchase"
-               class="font-sans text-xs tracking-widest px-6 py-2.5 border transition-all duration-300 hover:bg-gold-300 hover:text-charcoal-300"
-               style="color:#C9A96E; border-color:#C9A96E; letter-spacing:.2em;">
-                訂購
-            </a>
+        <div class="hidden md:flex items-center" style="gap:2rem;">
+            <a id="nav-link-1" href="#benefits" class="font-sans text-sm transition-colors" style="color:#F0E8D5; letter-spacing:.15em; text-decoration:none;">成分功效</a>
+            <a id="nav-link-2" href="#purchase" class="font-sans text-sm transition-colors" style="color:#F0E8D5; letter-spacing:.15em; text-decoration:none;">立即購買</a>
+            <a href="#purchase" class="nav-cta font-sans px-6 py-2 text-xs" style="letter-spacing:.2em; text-decoration:none;">訂購</a>
         </div>
 
         <!-- Mobile hamburger -->
-        <button id="hamburger" class="md:hidden p-1.5" aria-label="開啟選單" style="color:#F0E8D5;">
+        <button id="hamburger" class="md:hidden p-1" aria-label="開啟選單" style="color:#F0E8D5; background:none; border:none; cursor:pointer;">
             <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5"/>
             </svg>
@@ -171,10 +178,10 @@
     </div>
 
     <!-- Mobile drawer -->
-    <div id="mobile-menu" class="hidden md:hidden nav-glass px-5 pb-5">
-        <div class="flex flex-col gap-5 pt-4 border-t" style="border-color:rgba(201,169,110,.2);">
-            <a href="#benefits" class="font-sans text-sm tracking-widest" style="color:#2C2C2C; letter-spacing:.15em;" onclick="closeMobileMenu()">成分功效</a>
-            <a href="#purchase" class="font-sans text-sm tracking-widest" style="color:#2C2C2C; letter-spacing:.15em;" onclick="closeMobileMenu()">立即購買</a>
+    <div id="mobile-menu" class="mobile-hidden md:hidden nav-glass px-5 pb-5">
+        <div class="flex flex-col pt-4" style="gap:1.25rem; border-top:1px solid rgba(201,169,110,.2);">
+            <a href="#benefits" class="font-sans text-sm" style="color:#2C2C2C; letter-spacing:.15em; text-decoration:none;" onclick="closeMobileMenu()">成分功效</a>
+            <a href="#purchase" class="font-sans text-sm" style="color:#2C2C2C; letter-spacing:.15em; text-decoration:none;" onclick="closeMobileMenu()">立即購買</a>
         </div>
     </div>
 </nav>
@@ -182,77 +189,68 @@
 
 <!-- ══════════════════════════════════════════════
      1. HERO SECTION
-     CUSTOMIZE: replace .hero-bg with a real lifestyle/product image:
-       <div class="absolute inset-0"
-            style="background-image:url('your-hero.jpg');
-                   background-size:cover; background-position:center;">
-       </div>
+     CUSTOMIZE: replace .hero-bg with a real image:
+       style="background-image:url('hero.jpg'); background-size:cover; background-position:center;"
 ══════════════════════════════════════════════ -->
-<section class="relative min-h-screen flex items-center justify-center overflow-hidden">
+<section class="relative flex items-center justify-center overflow-hidden" style="min-height:100vh;">
 
-    <!-- Background (gradient placeholder) -->
+    <!-- Background gradient (placeholder) -->
     <div class="absolute inset-0 hero-bg">
-        <!-- Atmospheric radial accents -->
         <div class="absolute inset-0" style="background:
             radial-gradient(ellipse 55% 45% at 20% 80%, rgba(201,169,110,.18) 0%, transparent 70%),
             radial-gradient(ellipse 50% 40% at 80% 15%, rgba(240,232,213,.10) 0%, transparent 60%);"></div>
     </div>
 
-    <!-- Dark overlay for text legibility -->
+    <!-- Overlay -->
     <div class="absolute inset-0 hero-overlay"></div>
 
-    <!-- Decorative side rules -->
-    <div class="absolute left-7 top-[30%] bottom-[30%] w-px opacity-25"
-         style="background:linear-gradient(180deg,transparent,#C9A96E,transparent);"></div>
-    <div class="absolute right-7 top-[30%] bottom-[30%] w-px opacity-25"
-         style="background:linear-gradient(180deg,transparent,#C9A96E,transparent);"></div>
+    <!-- Decorative side lines -->
+    <div class="absolute top-0 bottom-0 opacity-25" style="left:28px; width:1px; background:linear-gradient(180deg,transparent 15%,#C9A96E 50%,transparent 85%);"></div>
+    <div class="absolute top-0 bottom-0 opacity-25" style="right:28px; width:1px; background:linear-gradient(180deg,transparent 15%,#C9A96E 50%,transparent 85%);"></div>
 
     <!-- Content -->
-    <div class="relative z-10 text-center px-6 max-w-4xl mx-auto pt-24 pb-32">
+    <div class="relative z-10 text-center px-6 max-w-4xl mx-auto" style="padding-top:7rem; padding-bottom:8rem;">
 
         <!-- Category label -->
-        <div class="inline-flex items-center gap-3 mb-8">
+        <div class="flex items-center justify-center mb-8" style="gap:.75rem;">
             <span class="gold-line"></span>
-            <span class="font-sans text-[10px] tracking-[.35em] uppercase" style="color:#C9A96E;">摩洛哥頂級護膚</span>
+            <span class="font-sans" style="color:#C9A96E; font-size:10px; letter-spacing:.35em; text-transform:uppercase;">摩洛哥頂級護膚</span>
             <span class="gold-line"></span>
         </div>
 
-        <!-- Main headline -->
-        <h1 class="font-serif text-5xl md:text-7xl lg:text-[5.5rem] leading-[1.1] mb-6" style="color:#F8F3EA;">
+        <!-- Headline -->
+        <h1 class="font-serif" style="color:#F8F3EA; font-size:clamp(2.8rem,8vw,5.5rem); line-height:1.1; margin-bottom:1.5rem;">
             感受自然的<br>
             <em class="italic" style="color:#D4B97A;">奢華精萃</em>
         </h1>
 
         <!-- Sub-headline -->
-        <p class="font-sans text-base md:text-lg leading-relaxed mb-2 max-w-xl mx-auto"
-           style="color:rgba(240,232,213,.82); font-weight:300; letter-spacing:.02em;">
+        <p class="font-sans" style="color:rgba(240,232,213,.82); font-weight:300; font-size:1rem; line-height:1.75; max-width:38rem; margin:0 auto .5rem;">
             融合摩洛哥堅果油與刺梨籽油的極致精粹，
         </p>
-        <p class="font-sans text-base md:text-lg leading-relaxed mb-12 max-w-xl mx-auto"
-           style="color:rgba(240,232,213,.82); font-weight:300; letter-spacing:.02em;">
+        <p class="font-sans" style="color:rgba(240,232,213,.82); font-weight:300; font-size:1rem; line-height:1.75; max-width:38rem; margin:0 auto 3rem;">
             為您的肌膚帶來沙漠中的奢華滋養與綻放光采。
         </p>
 
         <!-- CTAs -->
-        <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
-            <a href="#benefits"
-               class="font-sans text-xs tracking-[.22em] px-11 py-4 transition-all duration-300 hover:brightness-110 active:scale-95"
-               style="background:#C9A96E; color:#1A1A1A;">
-                探索更多
-            </a>
-            <a href="#purchase"
-               class="font-sans text-xs tracking-[.22em] px-11 py-4 border transition-all duration-300 hover:bg-white hover:bg-opacity-10 active:scale-95"
-               style="border-color:rgba(240,232,213,.45); color:#F0E8D5;">
-                立即購買
-            </a>
+        <div class="flex flex-col items-center" style="gap:1rem;">
+            <div class="flex flex-wrap justify-center" style="gap:1rem;">
+                <a href="#benefits" class="font-sans text-xs"
+                   style="background:#C9A96E; color:#1A1A1A; padding:.9rem 2.5rem; letter-spacing:.22em; text-decoration:none; transition:opacity .3s;">
+                    探索更多
+                </a>
+                <a href="#purchase" class="font-sans text-xs"
+                   style="border:1px solid rgba(240,232,213,.45); color:#F0E8D5; padding:.9rem 2.5rem; letter-spacing:.22em; text-decoration:none; transition:background .3s;">
+                    立即購買
+                </a>
+            </div>
         </div>
     </div>
 
     <!-- Scroll cue -->
-    <div class="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 opacity-40">
-        <span class="font-sans text-[9px] tracking-[.32em]" style="color:#C9A96E;">SCROLL</span>
-        <div class="w-px h-10" style="background:linear-gradient(180deg,#C9A96E,transparent);
-             animation:bounce 2s infinite;"></div>
+    <div class="absolute flex flex-col items-center" style="bottom:2rem; left:50%; transform:translateX(-50%); opacity:.4; gap:.5rem;">
+        <span class="font-sans" style="color:#C9A96E; font-size:9px; letter-spacing:.3em;">SCROLL</span>
+        <div class="scroll-cue" style="width:1px; height:2.5rem; background:linear-gradient(180deg,#C9A96E,transparent);"></div>
     </div>
 </section>
 
@@ -261,138 +259,138 @@
      BRAND PROOF STRIP
 ══════════════════════════════════════════════ -->
 <div class="py-6 px-6" style="background:#2C2C2C;">
-    <div class="max-w-4xl mx-auto flex flex-wrap justify-center gap-8 md:gap-16">
+    <div class="max-w-4xl mx-auto flex flex-wrap justify-center" style="gap:2rem 4rem;">
         <div class="text-center">
-            <div class="font-serif text-2xl md:text-3xl" style="color:#C9A96E;">100%</div>
-            <div class="font-sans text-[10px] tracking-[.2em] mt-1" style="color:rgba(240,232,213,.5);">天然植萃</div>
+            <div class="font-serif text-3xl" style="color:#C9A96E;">100%</div>
+            <div class="font-sans" style="color:rgba(240,232,213,.5); font-size:10px; letter-spacing:.2em; margin-top:.25rem;">天然植萃</div>
         </div>
-        <div class="hidden md:block w-px" style="background:rgba(201,169,110,.18);"></div>
+        <div class="hidden md:block" style="width:1px; background:rgba(201,169,110,.18);"></div>
         <div class="text-center">
-            <div class="font-serif text-2xl md:text-3xl" style="color:#C9A96E;">冷壓</div>
-            <div class="font-sans text-[10px] tracking-[.2em] mt-1" style="color:rgba(240,232,213,.5);">初榨萃取</div>
+            <div class="font-serif text-3xl" style="color:#C9A96E;">冷壓</div>
+            <div class="font-sans" style="color:rgba(240,232,213,.5); font-size:10px; letter-spacing:.2em; margin-top:.25rem;">初榨萃取</div>
         </div>
-        <div class="hidden md:block w-px" style="background:rgba(201,169,110,.18);"></div>
+        <div class="hidden md:block" style="width:1px; background:rgba(201,169,110,.18);"></div>
         <div class="text-center">
-            <div class="font-serif text-2xl md:text-3xl" style="color:#C9A96E;">無香料</div>
-            <div class="font-sans text-[10px] tracking-[.2em] mt-1" style="color:rgba(240,232,213,.5);">純淨配方</div>
+            <div class="font-serif text-3xl" style="color:#C9A96E;">無香料</div>
+            <div class="font-sans" style="color:rgba(240,232,213,.5); font-size:10px; letter-spacing:.2em; margin-top:.25rem;">純淨配方</div>
         </div>
-        <div class="hidden md:block w-px" style="background:rgba(201,169,110,.18);"></div>
+        <div class="hidden md:block" style="width:1px; background:rgba(201,169,110,.18);"></div>
         <div class="text-center">
-            <div class="font-serif text-2xl md:text-3xl" style="color:#C9A96E;">摩洛哥</div>
-            <div class="font-sans text-[10px] tracking-[.2em] mt-1" style="color:rgba(240,232,213,.5);">原產地認證</div>
+            <div class="font-serif text-3xl" style="color:#C9A96E;">摩洛哥</div>
+            <div class="font-sans" style="color:rgba(240,232,213,.5); font-size:10px; letter-spacing:.2em; margin-top:.25rem;">原產地認證</div>
         </div>
     </div>
 </div>
 
 
 <!-- ══════════════════════════════════════════════
-     2. INGREDIENTS & BENEFITS SECTION
+     2. INGREDIENTS & BENEFITS
 ══════════════════════════════════════════════ -->
-<section id="benefits" class="py-24 md:py-36 px-6" style="background:#FDFAF5;">
+<section id="benefits" class="py-24 px-6" style="background:#FDFAF5;">
     <div class="max-w-6xl mx-auto">
 
-        <!-- Section header -->
-        <div class="text-center mb-16 md:mb-24 reveal">
-            <div class="inline-flex items-center gap-3 mb-6">
+        <!-- Header -->
+        <div class="text-center reveal" style="margin-bottom:5rem;">
+            <div class="flex items-center justify-center mb-6" style="gap:.75rem;">
                 <span class="gold-line"></span>
-                <span class="font-sans text-[10px] tracking-[.35em] uppercase" style="color:#C9A96E;">珍稀成分</span>
+                <span class="font-sans" style="color:#C9A96E; font-size:10px; letter-spacing:.35em; text-transform:uppercase;">珍稀成分</span>
                 <span class="gold-line"></span>
             </div>
-            <h2 class="font-serif text-4xl md:text-5xl lg:text-6xl mb-6" style="color:#2C2C2C;">
+            <h2 class="font-serif text-4xl md:text-5xl mb-6" style="color:#2C2C2C;">
                 源自大地的<em class="italic" style="color:#B8924A;">奇蹟之油</em>
             </h2>
-            <p class="font-sans text-sm md:text-base leading-relaxed max-w-2xl mx-auto"
-               style="color:#6B6B6B; font-weight:300;">
+            <p class="font-sans text-sm mx-auto" style="color:#6B6B6B; font-weight:300; line-height:1.8; max-width:38rem;">
                 每一滴 Morocco Ritual 護膚油，都蘊含著摩洛哥千年智慧與現代科學的完美結晶，
                 用最純粹的力量，為您的肌膚注入活力與璀璨光采。
             </p>
         </div>
 
         <!-- Two oil cards -->
-        <div class="grid md:grid-cols-2 gap-8 md:gap-10 mb-16">
+        <div class="grid md:grid-cols-2 gap-8 md:gap-10" style="margin-bottom:4rem;">
 
-            <!-- ─── Argan Oil Card ─── -->
-            <div class="benefit-card rounded-sm p-8 md:p-10 reveal" style="background:#F8F3EA;">
-                <!-- CUSTOMIZE: replace the placeholder div below with a real ingredient photo:
-                     <img src="argan-oil.jpg" alt="摩洛哥堅果油" class="w-full h-52 object-cover mb-6 rounded-sm"> -->
-                <div class="w-full h-52 mb-6 rounded-sm flex items-center justify-center overflow-hidden"
-                     style="background:linear-gradient(135deg,#2D4A3E 0%,#B8924A 100%);">
+            <!-- Argan Oil -->
+            <div class="benefit-card reveal" style="background:#F8F3EA; padding:2.5rem;">
+                <!--
+                    CUSTOMIZE: replace the placeholder div with a real photo:
+                    <img src="argan-oil.jpg" alt="摩洛哥堅果油"
+                         style="width:100%; height:200px; object-fit:cover; margin-bottom:1.5rem;">
+                -->
+                <div class="flex items-center justify-center" style="width:100%; height:200px; margin-bottom:1.5rem; background:linear-gradient(135deg,#2D4A3E 0%,#B8924A 100%);">
                     <div class="text-center">
-                        <!-- Geometric accent symbol -->
-                        <div class="text-6xl mb-2 font-serif" style="color:rgba(240,232,213,.85);">⬡</div>
-                        <div class="font-sans text-[9px] tracking-[.32em]" style="color:rgba(240,232,213,.6);">ARGAN OIL</div>
+                        <div class="font-serif" style="font-size:4rem; color:rgba(240,232,213,.85);">⬡</div>
+                        <div class="font-sans" style="color:rgba(240,232,213,.6); font-size:9px; letter-spacing:.32em; margin-top:.25rem;">ARGAN OIL</div>
                     </div>
                 </div>
 
-                <div class="flex items-center gap-3 mb-4">
-                    <div class="w-8 h-px" style="background:#C9A96E;"></div>
-                    <span class="font-sans text-[10px] tracking-[.25em] uppercase" style="color:#C9A96E;">核心成分 01</span>
+                <div class="flex items-center mb-4" style="gap:.75rem;">
+                    <div style="width:2rem; height:1px; background:#C9A96E;"></div>
+                    <span class="font-sans" style="color:#C9A96E; font-size:10px; letter-spacing:.25em; text-transform:uppercase;">核心成分 01</span>
                 </div>
-                <h3 class="font-serif text-3xl md:text-4xl mb-2" style="color:#2C2C2C;">摩洛哥堅果油</h3>
-                <p class="font-sans text-[11px] tracking-[.14em] mb-5" style="color:#9A7A3A;">Argania Spinosa Kernel Oil</p>
-                <p class="font-sans text-sm leading-relaxed mb-7" style="color:#4A4A4A; font-weight:300;">
+                <h3 class="font-serif text-3xl mb-2" style="color:#2C2C2C;">摩洛哥堅果油</h3>
+                <p class="font-sans mb-5" style="color:#9A7A3A; font-size:11px; letter-spacing:.14em;">Argania Spinosa Kernel Oil</p>
+                <p class="font-sans text-sm mb-6" style="color:#4A4A4A; font-weight:300; line-height:1.8;">
                     被譽為「液態黃金」的摩洛哥堅果油，富含維生素E、不飽和脂肪酸與多酚類抗氧化劑。
                     深層滋養乾燥肌膚，恢復天然屏障，使肌膚重現柔嫩光澤與絲滑質感。
                 </p>
-
-                <ul class="space-y-3">
-                    <li class="flex items-start gap-3">
-                        <span class="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style="background:#C9A96E;"></span>
+                <ul style="list-style:none; padding:0; margin:0; display:flex; flex-direction:column; gap:.75rem;">
+                    <li class="flex items-start" style="gap:.75rem;">
+                        <span style="margin-top:.45rem; width:6px; height:6px; border-radius:50%; background:#C9A96E; flex-shrink:0; display:inline-block;"></span>
                         <span class="font-sans text-sm" style="color:#4A4A4A; font-weight:300;">深層保濕，鎖住水分長達 24 小時</span>
                     </li>
-                    <li class="flex items-start gap-3">
-                        <span class="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style="background:#C9A96E;"></span>
+                    <li class="flex items-start" style="gap:.75rem;">
+                        <span style="margin-top:.45rem; width:6px; height:6px; border-radius:50%; background:#C9A96E; flex-shrink:0; display:inline-block;"></span>
                         <span class="font-sans text-sm" style="color:#4A4A4A; font-weight:300;">強效抗氧化，抵禦環境污染與紫外線</span>
                     </li>
-                    <li class="flex items-start gap-3">
-                        <span class="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style="background:#C9A96E;"></span>
+                    <li class="flex items-start" style="gap:.75rem;">
+                        <span style="margin-top:.45rem; width:6px; height:6px; border-radius:50%; background:#C9A96E; flex-shrink:0; display:inline-block;"></span>
                         <span class="font-sans text-sm" style="color:#4A4A4A; font-weight:300;">促進細胞再生，改善暗沉與粗糙紋理</span>
                     </li>
-                    <li class="flex items-start gap-3">
-                        <span class="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style="background:#C9A96E;"></span>
+                    <li class="flex items-start" style="gap:.75rem;">
+                        <span style="margin-top:.45rem; width:6px; height:6px; border-radius:50%; background:#C9A96E; flex-shrink:0; display:inline-block;"></span>
                         <span class="font-sans text-sm" style="color:#4A4A4A; font-weight:300;">質地輕盈不油膩，迅速被肌膚完全吸收</span>
                     </li>
                 </ul>
             </div>
 
-            <!-- ─── Prickly Pear Oil Card ─── -->
-            <div class="benefit-card rounded-sm p-8 md:p-10 reveal" style="background:#F8F3EA;">
-                <!-- CUSTOMIZE: replace with:
-                     <img src="prickly-pear-oil.jpg" alt="刺梨籽油" class="w-full h-52 object-cover mb-6 rounded-sm"> -->
-                <div class="w-full h-52 mb-6 rounded-sm flex items-center justify-center overflow-hidden"
-                     style="background:linear-gradient(135deg,#9A7A3A 0%,#2D4A3E 100%);">
+            <!-- Prickly Pear Oil -->
+            <div class="benefit-card reveal" style="background:#F8F3EA; padding:2.5rem;">
+                <!--
+                    CUSTOMIZE: replace with:
+                    <img src="prickly-pear.jpg" alt="刺梨籽油"
+                         style="width:100%; height:200px; object-fit:cover; margin-bottom:1.5rem;">
+                -->
+                <div class="flex items-center justify-center" style="width:100%; height:200px; margin-bottom:1.5rem; background:linear-gradient(135deg,#9A7A3A 0%,#2D4A3E 100%);">
                     <div class="text-center">
-                        <div class="text-6xl mb-2 font-serif" style="color:rgba(240,232,213,.85);">✦</div>
-                        <div class="font-sans text-[9px] tracking-[.32em]" style="color:rgba(240,232,213,.6);">PRICKLY PEAR OIL</div>
+                        <div class="font-serif" style="font-size:4rem; color:rgba(240,232,213,.85);">✦</div>
+                        <div class="font-sans" style="color:rgba(240,232,213,.6); font-size:9px; letter-spacing:.32em; margin-top:.25rem;">PRICKLY PEAR OIL</div>
                     </div>
                 </div>
 
-                <div class="flex items-center gap-3 mb-4">
-                    <div class="w-8 h-px" style="background:#C9A96E;"></div>
-                    <span class="font-sans text-[10px] tracking-[.25em] uppercase" style="color:#C9A96E;">核心成分 02</span>
+                <div class="flex items-center mb-4" style="gap:.75rem;">
+                    <div style="width:2rem; height:1px; background:#C9A96E;"></div>
+                    <span class="font-sans" style="color:#C9A96E; font-size:10px; letter-spacing:.25em; text-transform:uppercase;">核心成分 02</span>
                 </div>
-                <h3 class="font-serif text-3xl md:text-4xl mb-2" style="color:#2C2C2C;">刺梨仙人掌籽油</h3>
-                <p class="font-sans text-[11px] tracking-[.14em] mb-5" style="color:#9A7A3A;">Opuntia Ficus-Indica Seed Oil</p>
-                <p class="font-sans text-sm leading-relaxed mb-7" style="color:#4A4A4A; font-weight:300;">
+                <h3 class="font-serif text-3xl mb-2" style="color:#2C2C2C;">刺梨仙人掌籽油</h3>
+                <p class="font-sans mb-5" style="color:#9A7A3A; font-size:11px; letter-spacing:.14em;">Opuntia Ficus-Indica Seed Oil</p>
+                <p class="font-sans text-sm mb-6" style="color:#4A4A4A; font-weight:300; line-height:1.8;">
                     世界最稀有珍貴的美容油之一，每公升需逾一噸刺梨果實才能萃取。
-                    維生素E含量是摩洛哥堅果油的三倍，堪稱護膚界「黑鑽石」，以稀缺赋予极致奢华。
+                    維生素E含量是摩洛哥堅果油的三倍，堪稱護膚界的「黑鑽石」。
                 </p>
-
-                <ul class="space-y-3">
-                    <li class="flex items-start gap-3">
-                        <span class="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style="background:#C9A96E;"></span>
+                <ul style="list-style:none; padding:0; margin:0; display:flex; flex-direction:column; gap:.75rem;">
+                    <li class="flex items-start" style="gap:.75rem;">
+                        <span style="margin-top:.45rem; width:6px; height:6px; border-radius:50%; background:#C9A96E; flex-shrink:0; display:inline-block;"></span>
                         <span class="font-sans text-sm" style="color:#4A4A4A; font-weight:300;">超強抗氧化，維生素E含量業界之冠</span>
                     </li>
-                    <li class="flex items-start gap-3">
-                        <span class="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style="background:#C9A96E;"></span>
+                    <li class="flex items-start" style="gap:.75rem;">
+                        <span style="margin-top:.45rem; width:6px; height:6px; border-radius:50%; background:#C9A96E; flex-shrink:0; display:inline-block;"></span>
                         <span class="font-sans text-sm" style="color:#4A4A4A; font-weight:300;">淡化細紋與疤痕，均勻提亮全身膚色</span>
                     </li>
-                    <li class="flex items-start gap-3">
-                        <span class="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style="background:#C9A96E;"></span>
+                    <li class="flex items-start" style="gap:.75rem;">
+                        <span style="margin-top:.45rem; width:6px; height:6px; border-radius:50%; background:#C9A96E; flex-shrink:0; display:inline-block;"></span>
                         <span class="font-sans text-sm" style="color:#4A4A4A; font-weight:300;">豐富亞麻油酸，強化並修復肌膚屏障</span>
                     </li>
-                    <li class="flex items-start gap-3">
-                        <span class="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style="background:#C9A96E;"></span>
+                    <li class="flex items-start" style="gap:.75rem;">
+                        <span style="margin-top:.45rem; width:6px; height:6px; border-radius:50%; background:#C9A96E; flex-shrink:0; display:inline-block;"></span>
                         <span class="font-sans text-sm" style="color:#4A4A4A; font-weight:300;">安撫敏感肌，即時舒緩乾燥與緊繃感</span>
                     </li>
                 </ul>
@@ -401,35 +399,34 @@
 
         <!-- How-to-use dark panel -->
         <div class="reveal" style="background:#2C2C2C;">
-            <div class="p-10 md:p-14">
-                <div class="text-center mb-10">
-                    <div class="inline-flex items-center gap-3 mb-4">
-                        <div class="w-8 h-px" style="background:#C9A96E;"></div>
-                        <span class="font-sans text-[10px] tracking-[.32em] uppercase" style="color:#C9A96E;">使用方式</span>
-                        <div class="w-8 h-px" style="background:#C9A96E;"></div>
+            <div style="padding:3.5rem 3rem;">
+                <div class="text-center" style="margin-bottom:2.5rem;">
+                    <div class="flex items-center justify-center mb-4" style="gap:.75rem;">
+                        <div style="width:2rem; height:1px; background:#C9A96E;"></div>
+                        <span class="font-sans" style="color:#C9A96E; font-size:10px; letter-spacing:.32em; text-transform:uppercase;">使用方式</span>
+                        <div style="width:2rem; height:1px; background:#C9A96E;"></div>
                     </div>
-                    <h3 class="font-serif text-3xl md:text-4xl" style="color:#F0E8D5;">打造每日奢華護膚儀式</h3>
+                    <h3 class="font-serif text-3xl" style="color:#F0E8D5;">打造每日奢華護膚儀式</h3>
                 </div>
-
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-10">
+                <div class="grid md:grid-cols-3 gap-10">
                     <div class="text-center">
-                        <div class="font-serif text-5xl mb-4" style="color:#C9A96E;">01</div>
+                        <div class="font-serif" style="color:#C9A96E; font-size:3rem; margin-bottom:1rem;">01</div>
                         <h4 class="font-serif text-lg mb-3" style="color:#F0E8D5;">清潔後立即使用</h4>
-                        <p class="font-sans text-sm leading-relaxed" style="color:rgba(240,232,213,.55); font-weight:300;">
+                        <p class="font-sans text-sm" style="color:rgba(240,232,213,.55); font-weight:300; line-height:1.7;">
                             沐浴後肌膚微濕時，取3–5滴於掌心溫熱，吸收效果最佳。
                         </p>
                     </div>
                     <div class="text-center">
-                        <div class="font-serif text-5xl mb-4" style="color:#C9A96E;">02</div>
+                        <div class="font-serif" style="color:#C9A96E; font-size:3rem; margin-bottom:1rem;">02</div>
                         <h4 class="font-serif text-lg mb-3" style="color:#F0E8D5;">輕柔按摩全身</h4>
-                        <p class="font-sans text-sm leading-relaxed" style="color:rgba(240,232,213,.55); font-weight:300;">
+                        <p class="font-sans text-sm" style="color:rgba(240,232,213,.55); font-weight:300; line-height:1.7;">
                             以畫圓手法由下而上輕柔推勻，促進循環並加速吸收。
                         </p>
                     </div>
                     <div class="text-center">
-                        <div class="font-serif text-5xl mb-4" style="color:#C9A96E;">03</div>
+                        <div class="font-serif" style="color:#C9A96E; font-size:3rem; margin-bottom:1rem;">03</div>
                         <h4 class="font-serif text-lg mb-3" style="color:#F0E8D5;">每日堅持感受蛻變</h4>
-                        <p class="font-sans text-sm leading-relaxed" style="color:rgba(240,232,213,.55); font-weight:300;">
+                        <p class="font-sans text-sm" style="color:rgba(240,232,213,.55); font-weight:300; line-height:1.7;">
                             早晚各一次，連續使用4週，感受肌膚的質感提升。
                         </p>
                     </div>
@@ -441,114 +438,104 @@
 
 
 <!-- ══════════════════════════════════════════════
-     3 & 4. PURCHASE SECTION + LINE CHECKOUT
+     3 & 4. PURCHASE + LINE CHECKOUT
 ══════════════════════════════════════════════ -->
-<section id="purchase" class="py-24 md:py-36 px-6" style="background:#F0E8D5;">
+<section id="purchase" class="py-24 px-6" style="background:#F0E8D5;">
     <div class="max-w-5xl mx-auto">
 
-        <!-- Section header -->
-        <div class="text-center mb-14 reveal">
-            <div class="inline-flex items-center gap-3 mb-6">
+        <!-- Header -->
+        <div class="text-center reveal" style="margin-bottom:3.5rem;">
+            <div class="flex items-center justify-center mb-6" style="gap:.75rem;">
                 <span class="gold-line" style="background:#B8924A;"></span>
-                <span class="font-sans text-[10px] tracking-[.35em] uppercase" style="color:#B8924A;">立即訂購</span>
+                <span class="font-sans" style="color:#B8924A; font-size:10px; letter-spacing:.35em; text-transform:uppercase;">立即訂購</span>
                 <span class="gold-line" style="background:#B8924A;"></span>
             </div>
             <h2 class="font-serif text-4xl md:text-5xl mb-4" style="color:#2C2C2C;">
                 開始您的<em class="italic" style="color:#B8924A;">奢華儀式</em>
             </h2>
-            <p class="font-sans text-sm" style="color:#6B6B6B; font-weight:300;">
-                透過 LINE 快速完成訂購，享受一對一專屬服務
-            </p>
+            <p class="font-sans text-sm" style="color:#6B6B6B; font-weight:300;">透過 LINE 快速完成訂購，享受一對一專屬服務</p>
         </div>
 
         <!-- Product card -->
-        <div class="product-card shadow-lg max-w-3xl mx-auto reveal">
+        <div class="product-card shadow-lg reveal" style="max-width:780px; margin:0 auto;">
             <div class="grid md:grid-cols-2">
 
-                <!-- Left: Product image -->
-                <div class="relative overflow-hidden" style="min-height:420px;">
-                    <!-- CUSTOMIZE: replace the placeholder below with your actual product image:
-                         <img src="product.jpg" alt="Morocco Ritual 奢華身體護膚油"
-                              class="absolute inset-0 w-full h-full object-cover"> -->
+                <!-- Product image area -->
+                <div class="relative overflow-hidden product-img-area">
+                    <!--
+                        CUSTOMIZE: replace the placeholder below with your actual product image:
+                        <img src="product.jpg" alt="Morocco Ritual 奢華身體護膚油"
+                             style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover;">
+                    -->
                     <div class="absolute inset-0 flex items-center justify-center"
                          style="background:linear-gradient(145deg,#2D4A3E 0%,#1E3329 55%,#2C2C2C 100%);">
-                        <!-- Stylised bottle silhouette (placeholder) -->
                         <div class="text-center px-8">
-                            <div class="relative mx-auto mb-5"
-                                 style="width:76px; height:155px;
-                                        background:linear-gradient(180deg,rgba(201,169,110,.75) 0%,rgba(240,232,213,.55) 45%,rgba(201,169,110,.5) 100%);
-                                        border-radius:38px 38px 10px 10px;">
-                                <!-- Bottle neck -->
+                            <!-- Stylised bottle silhouette -->
+                            <div class="relative mx-auto" style="width:76px; height:155px; margin-bottom:1.25rem;
+                                 background:linear-gradient(180deg,rgba(201,169,110,.75) 0%,rgba(240,232,213,.55) 45%,rgba(201,169,110,.5) 100%);
+                                 border-radius:38px 38px 10px 10px;">
                                 <div style="position:absolute; top:-12px; left:50%; transform:translateX(-50%);
-                                            width:22px; height:14px;
-                                            background:rgba(201,169,110,.88); border-radius:3px 3px 0 0;"></div>
-                                <!-- Label area -->
-                                <div style="position:absolute; inset:18px 12px;
-                                            background:rgba(255,255,255,.07); border-radius:24px 24px 5px 5px;
-                                            display:flex; align-items:center; justify-content:center;">
+                                            width:22px; height:14px; background:rgba(201,169,110,.88); border-radius:3px 3px 0 0;"></div>
+                                <div style="position:absolute; inset:18px 12px; background:rgba(255,255,255,.07);
+                                            border-radius:24px 24px 5px 5px; display:flex; align-items:center; justify-content:center;">
                                     <div style="color:rgba(240,232,213,.55); font-size:9px; letter-spacing:.22em;
                                                 font-family:'Inter',sans-serif; text-align:center; line-height:1.8;">
                                         MOROCCO<br>RITUAL
                                     </div>
                                 </div>
                             </div>
-                            <!-- Placeholder label -->
-                            <div class="font-sans text-[9px] tracking-[.28em]" style="color:rgba(201,169,110,.55);">PRODUCT IMAGE</div>
-                            <div class="font-sans text-[9px] mt-0.5" style="color:rgba(240,232,213,.3);">請替換為實際商品照片</div>
+                            <div class="font-sans" style="color:rgba(201,169,110,.55); font-size:9px; letter-spacing:.28em;">PRODUCT IMAGE</div>
+                            <div class="font-sans" style="color:rgba(240,232,213,.3); font-size:9px; margin-top:.2rem;">請替換為實際商品照片</div>
                         </div>
                     </div>
 
                     <!-- Badge -->
-                    <div class="absolute top-4 left-4 px-3 py-1.5" style="background:#C9A96E;">
-                        <span class="font-sans text-[10px] tracking-[.16em]" style="color:#1A1A1A;">精選推薦</span>
+                    <div class="absolute" style="top:1rem; left:1rem; padding:.35rem .75rem; background:#C9A96E;">
+                        <span class="font-sans" style="color:#1A1A1A; font-size:10px; letter-spacing:.16em;">精選推薦</span>
                     </div>
                 </div>
 
-                <!-- Right: Purchase details -->
-                <div class="p-8 md:p-10 flex flex-col justify-between">
+                <!-- Purchase details -->
+                <div class="flex flex-col justify-between" style="padding:2.5rem;">
                     <div>
-                        <!-- Product name block -->
-                        <div class="font-sans text-[10px] tracking-[.25em] mb-2" style="color:#B8924A;">MOROCCO RITUAL</div>
-                        <h3 class="font-serif text-2xl md:text-3xl mb-1" style="color:#2C2C2C;">奢華身體護膚油</h3>
-                        <p class="font-sans text-[11px] mb-1" style="color:#9A7A3A;">Luxury Body Oil · 100 mL</p>
-                        <p class="font-sans text-xs leading-relaxed mt-3 mb-6"
-                           style="color:#6B6B6B; font-weight:300;">
+                        <!-- Product identity -->
+                        <div class="font-sans mb-2" style="color:#B8924A; font-size:10px; letter-spacing:.25em;">MOROCCO RITUAL</div>
+                        <h3 class="font-serif text-2xl mb-1" style="color:#2C2C2C;">奢華身體護膚油</h3>
+                        <p class="font-sans mb-1" style="color:#9A7A3A; font-size:11px;">Luxury Body Oil · 100 mL</p>
+                        <p class="font-sans text-xs mb-6" style="color:#6B6B6B; font-weight:300; margin-top:.75rem; line-height:1.7;">
                             摩洛哥堅果油 + 刺梨籽油 · 冷壓初榨 · 無香料添加
                         </p>
 
-                        <div class="w-full h-px mb-6" style="background:rgba(201,169,110,.2);"></div>
+                        <!-- Divider -->
+                        <div style="width:100%; height:1px; background:rgba(201,169,110,.2); margin-bottom:1.5rem;"></div>
 
                         <!-- Unit price -->
-                        <div class="mb-6">
-                            <div class="font-sans text-[10px] tracking-[.15em] mb-1" style="color:#9A7A3A;">單瓶售價</div>
-                            <div class="flex items-baseline gap-1">
+                        <div style="margin-bottom:1.5rem;">
+                            <div class="font-sans" style="color:#9A7A3A; font-size:10px; letter-spacing:.15em; margin-bottom:.25rem;">單瓶售價</div>
+                            <div class="flex items-baseline" style="gap:.25rem;">
                                 <span class="font-sans text-sm" style="color:#4A4A4A;">NT$</span>
-                                <span class="font-serif text-4xl" style="color:#2C2C2C;">2,500</span>
+                                <span class="font-serif" style="color:#2C2C2C; font-size:2.25rem;">2,500</span>
                             </div>
                         </div>
 
                         <!-- Quantity selector -->
-                        <div class="mb-6">
-                            <div class="font-sans text-[10px] tracking-[.15em] mb-3" style="color:#9A7A3A;">選擇數量</div>
-                            <div class="flex items-center gap-4">
+                        <div style="margin-bottom:1.5rem;">
+                            <div class="font-sans" style="color:#9A7A3A; font-size:10px; letter-spacing:.15em; margin-bottom:.75rem;">選擇數量</div>
+                            <div class="flex items-center" style="gap:1rem;">
                                 <button id="qty-decrease" class="qty-btn" aria-label="減少數量">−</button>
-                                <span id="quantity-display"
-                                      class="font-serif text-2xl w-8 text-center select-none"
-                                      style="color:#2C2C2C;">1</span>
+                                <span id="quantity-display" class="font-serif text-2xl" style="color:#2C2C2C; min-width:1.5rem; text-align:center;">1</span>
                                 <button id="qty-increase" class="qty-btn" aria-label="增加數量">+</button>
                                 <span class="font-sans text-xs" style="color:#9A7A3A;">瓶</span>
                             </div>
                         </div>
 
-                        <!-- Total price display — updates dynamically -->
-                        <div class="p-4 mb-6" style="background:rgba(201,169,110,.09); border:1px solid rgba(201,169,110,.22);">
+                        <!-- Dynamic total price -->
+                        <div style="padding:1rem; background:rgba(201,169,110,.09); border:1px solid rgba(201,169,110,.22); margin-bottom:1.5rem;">
                             <div class="flex justify-between items-center">
-                                <span class="font-sans text-[10px] tracking-[.12em]" style="color:#6B6B6B;">訂單總金額</span>
-                                <div class="flex items-baseline gap-1">
+                                <span class="font-sans" style="color:#6B6B6B; font-size:10px; letter-spacing:.12em;">訂單總金額</span>
+                                <div class="flex items-baseline" style="gap:.25rem;">
                                     <span class="font-sans text-sm" style="color:#4A4A4A;">NT$</span>
-                                    <span id="total-price"
-                                          class="font-serif text-3xl font-semibold"
-                                          style="color:#B8924A;">2,500</span>
+                                    <span id="total-price" class="font-serif" style="color:#B8924A; font-size:1.875rem; font-weight:600;">2,500</span>
                                 </div>
                             </div>
                         </div>
@@ -556,16 +543,15 @@
 
                     <!-- LINE checkout button -->
                     <div>
-                        <button id="line-checkout-btn"
-                                class="line-btn w-full py-4 px-6 flex items-center justify-center gap-3"
-                                aria-label="使用 LINE 訂購">
+                        <button id="line-checkout-btn" class="line-btn w-full flex items-center justify-center"
+                                style="padding:1rem 1.5rem; gap:.75rem;" aria-label="使用 LINE 訂購">
                             <!-- LINE brand icon -->
                             <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                                 <path d="M19.365 9.863c.349 0 .63.285.63.631 0 .345-.281.63-.63.63H17.61v1.125h1.755c.349 0 .63.283.63.63 0 .344-.281.629-.63.629h-2.386c-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63h2.386c.346 0 .627.285.627.63 0 .349-.281.63-.63.63H17.61v1.125h1.755zm-3.855 3.016c0 .27-.174.51-.432.596-.064.021-.133.031-.199.031-.211 0-.391-.09-.51-.25l-2.443-3.317v2.94c0 .344-.279.629-.631.629-.346 0-.626-.285-.626-.629V8.108c0-.27.173-.51.43-.595.06-.023.136-.033.194-.033.195 0 .375.104.495.254l2.462 3.33V8.108c0-.345.282-.63.63-.63.345 0 .63.285.63.63v4.771zm-5.741 0c0 .344-.282.629-.631.629-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63.346 0 .628.285.628.63v4.771zm-2.466.629H4.917c-.345 0-.63-.285-.63-.629V8.108c0-.345.285-.63.63-.63.348 0 .63.285.63.63v4.141h1.756c.348 0 .629.283.629.63 0 .344-.281.629-.629.629M24 10.314C24 4.943 18.615.572 12 .572S0 4.943 0 10.314c0 4.811 4.27 8.842 10.035 9.608.391.082.923.258 1.058.59.12.301.079.766.038 1.08l-.164 1.02c-.045.301-.24 1.186 1.049.645 1.291-.539 6.916-4.078 9.436-6.975C23.176 14.393 24 12.458 24 10.314"/>
                             </svg>
-                            <span class="font-sans text-sm tracking-[.16em] font-medium">使用 LINE 訂購</span>
+                            <span class="font-sans text-sm font-medium" style="letter-spacing:.16em;">使用 LINE 訂購</span>
                         </button>
-                        <p class="font-sans text-[10px] text-center mt-3" style="color:#9A7A3A;">
+                        <p class="font-sans text-center" style="color:#9A7A3A; font-size:10px; margin-top:.75rem;">
                             點擊後將自動帶入訂購資訊至 LINE 對話
                         </p>
                     </div>
@@ -574,21 +560,21 @@
         </div>
 
         <!-- Trust badges -->
-        <div class="mt-12 grid grid-cols-2 md:grid-cols-4 gap-6 max-w-3xl mx-auto reveal">
+        <div class="grid grid-cols-2 md:grid-cols-4 reveal" style="gap:1.5rem; max-width:720px; margin:3rem auto 0;">
             <div class="text-center">
-                <div class="font-serif text-2xl mb-1.5" style="color:#B8924A;">✓</div>
+                <div class="font-serif text-2xl mb-1" style="color:#B8924A;">✓</div>
                 <div class="font-sans text-xs" style="color:#6B6B6B; font-weight:300;">原廠直送保證</div>
             </div>
             <div class="text-center">
-                <div class="font-serif text-2xl mb-1.5" style="color:#B8924A;">✓</div>
+                <div class="font-serif text-2xl mb-1" style="color:#B8924A;">✓</div>
                 <div class="font-sans text-xs" style="color:#6B6B6B; font-weight:300;">7天退換貨保障</div>
             </div>
             <div class="text-center">
-                <div class="font-serif text-2xl mb-1.5" style="color:#B8924A;">✓</div>
+                <div class="font-serif text-2xl mb-1" style="color:#B8924A;">✓</div>
                 <div class="font-sans text-xs" style="color:#6B6B6B; font-weight:300;">品質純淨認證</div>
             </div>
             <div class="text-center">
-                <div class="font-serif text-2xl mb-1.5" style="color:#B8924A;">✓</div>
+                <div class="font-serif text-2xl mb-1" style="color:#B8924A;">✓</div>
                 <div class="font-sans text-xs" style="color:#6B6B6B; font-weight:300;">專人客服服務</div>
             </div>
         </div>
@@ -601,44 +587,37 @@
 ══════════════════════════════════════════════ -->
 <section class="py-20 px-6" style="background:#FDFAF5;">
     <div class="max-w-4xl mx-auto">
-        <div class="text-center mb-12 reveal">
-            <div class="inline-flex items-center gap-3 mb-4">
-                <div class="w-8 h-px" style="background:#C9A96E;"></div>
-                <span class="font-sans text-[10px] tracking-[.3em]" style="color:#C9A96E;">顧客回饋</span>
-                <div class="w-8 h-px" style="background:#C9A96E;"></div>
+        <div class="text-center reveal" style="margin-bottom:3rem;">
+            <div class="flex items-center justify-center mb-4" style="gap:.75rem;">
+                <div style="width:2rem; height:1px; background:#C9A96E;"></div>
+                <span class="font-sans" style="color:#C9A96E; font-size:10px; letter-spacing:.3em;">顧客回饋</span>
+                <div style="width:2rem; height:1px; background:#C9A96E;"></div>
             </div>
             <h2 class="font-serif text-3xl md:text-4xl" style="color:#2C2C2C;">
                 她們的<em class="italic" style="color:#B8924A;">奢華體驗</em>
             </h2>
         </div>
-
         <div class="grid md:grid-cols-3 gap-6">
-            <!-- Testimonial 1 -->
-            <div class="reveal p-6" style="background:#F8F3EA; border:1px solid rgba(201,169,110,.15);">
-                <div class="mb-4" style="color:#C9A96E; letter-spacing:.05em;">★★★★★</div>
-                <p class="font-sans text-sm leading-relaxed mb-4 italic"
-                   style="color:#4A4A4A; font-weight:300;">
+            <div class="reveal" style="padding:1.5rem; background:#F8F3EA; border:1px solid rgba(201,169,110,.15);">
+                <div style="color:#C9A96E; margin-bottom:1rem; letter-spacing:.05em;">★★★★★</div>
+                <p class="font-sans text-sm italic mb-4" style="color:#4A4A4A; font-weight:300; line-height:1.75;">
                     「用了三週後，肌膚明顯變得柔嫩有光澤，連家人都說皮膚變好了！完全值得這個價格。」
                 </p>
-                <div class="font-sans text-[11px]" style="color:#9A7A3A;">— 臺北市 / Jessica C.</div>
+                <div class="font-sans" style="color:#9A7A3A; font-size:11px;">— 臺北市 / Jessica C.</div>
             </div>
-            <!-- Testimonial 2 -->
-            <div class="reveal p-6" style="background:#F8F3EA; border:1px solid rgba(201,169,110,.15);">
-                <div class="mb-4" style="color:#C9A96E; letter-spacing:.05em;">★★★★★</div>
-                <p class="font-sans text-sm leading-relaxed mb-4 italic"
-                   style="color:#4A4A4A; font-weight:300;">
+            <div class="reveal" style="padding:1.5rem; background:#F8F3EA; border:1px solid rgba(201,169,110,.15);">
+                <div style="color:#C9A96E; margin-bottom:1rem; letter-spacing:.05em;">★★★★★</div>
+                <p class="font-sans text-sm italic mb-4" style="color:#4A4A4A; font-weight:300; line-height:1.75;">
                     「質地輕盈、吸收快，完全不黏膩。香氣自然舒服，每天沐浴後塗抹已成為我的儀式感。」
                 </p>
-                <div class="font-sans text-[11px]" style="color:#9A7A3A;">— 台中市 / Linda W.</div>
+                <div class="font-sans" style="color:#9A7A3A; font-size:11px;">— 台中市 / Linda W.</div>
             </div>
-            <!-- Testimonial 3 -->
-            <div class="reveal p-6" style="background:#F8F3EA; border:1px solid rgba(201,169,110,.15);">
-                <div class="mb-4" style="color:#C9A96E; letter-spacing:.05em;">★★★★★</div>
-                <p class="font-sans text-sm leading-relaxed mb-4 italic"
-                   style="color:#4A4A4A; font-weight:300;">
+            <div class="reveal" style="padding:1.5rem; background:#F8F3EA; border:1px solid rgba(201,169,110,.15);">
+                <div style="color:#C9A96E; margin-bottom:1rem; letter-spacing:.05em;">★★★★★</div>
+                <p class="font-sans text-sm italic mb-4" style="color:#4A4A4A; font-weight:300; line-height:1.75;">
                     「這是我用過最好的身體油！刺梨籽油的功效令人驚艷，乾燥粗糙問題幾乎完全解決了。」
                 </p>
-                <div class="font-sans text-[11px]" style="color:#9A7A3A;">— 高雄市 / Amy L.</div>
+                <div class="font-sans" style="color:#9A7A3A; font-size:11px;">— 高雄市 / Amy L.</div>
             </div>
         </div>
     </div>
@@ -649,47 +628,47 @@
      5. FOOTER
 ══════════════════════════════════════════════ -->
 <footer style="background:#1A1A1A;">
-    <!-- Main footer columns -->
+    <!-- Columns -->
     <div class="max-w-6xl mx-auto px-6 py-16 grid md:grid-cols-3 gap-12">
 
-        <!-- Brand column -->
+        <!-- Brand -->
         <div>
-            <div class="font-serif text-2xl tracking-[.22em] mb-0.5" style="color:#F0E8D5;">MOROCCO</div>
-            <div class="font-sans text-[9px] tracking-[.42em] mb-5" style="color:#C9A96E;">RITUAL</div>
-            <p class="font-sans text-xs leading-relaxed" style="color:rgba(240,232,213,.4); font-weight:300;">
+            <div class="font-serif" style="color:#F0E8D5; font-size:1.4rem; letter-spacing:.22em;">MOROCCO</div>
+            <div class="font-sans" style="color:#C9A96E; font-size:9px; letter-spacing:.42em; margin-bottom:1.25rem;">RITUAL</div>
+            <p class="font-sans text-xs" style="color:rgba(240,232,213,.4); font-weight:300; line-height:1.8;">
                 源自摩洛哥的天然奢華護膚品牌，結合千年傳統智慧與現代美容科學，
                 為每位女性帶來最純粹的肌膚滋養體驗。
             </p>
-            <div class="mt-6 h-px" style="background:linear-gradient(90deg,#C9A96E,transparent);"></div>
+            <div style="margin-top:1.5rem; height:1px; background:linear-gradient(90deg,#C9A96E,transparent);"></div>
         </div>
 
-        <!-- Quick links column -->
+        <!-- Quick links -->
         <div>
-            <h4 class="font-sans text-[10px] tracking-[.3em] mb-6" style="color:#C9A96E;">快速連結</h4>
-            <ul class="space-y-3">
-                <li><a href="#benefits" class="footer-link font-sans text-xs" style="color:rgba(240,232,213,.45);">成分功效</a></li>
-                <li><a href="#purchase" class="footer-link font-sans text-xs" style="color:rgba(240,232,213,.45);">立即訂購</a></li>
-                <!-- CUSTOMIZE: add real policy page URLs -->
-                <li><a href="#" class="footer-link font-sans text-xs" style="color:rgba(240,232,213,.45);">隱私政策</a></li>
-                <li><a href="#" class="footer-link font-sans text-xs" style="color:rgba(240,232,213,.45);">退換貨說明</a></li>
+            <h4 class="font-sans" style="color:#C9A96E; font-size:10px; letter-spacing:.3em; margin-bottom:1.5rem;">快速連結</h4>
+            <ul style="list-style:none; padding:0; margin:0; display:flex; flex-direction:column; gap:.75rem;">
+                <li><a href="#benefits" class="footer-link font-sans text-xs" style="text-decoration:none;">成分功效</a></li>
+                <li><a href="#purchase" class="footer-link font-sans text-xs" style="text-decoration:none;">立即訂購</a></li>
+                <!-- CUSTOMIZE: add real policy page links -->
+                <li><a href="#" class="footer-link font-sans text-xs" style="text-decoration:none;">隱私政策</a></li>
+                <li><a href="#" class="footer-link font-sans text-xs" style="text-decoration:none;">退換貨說明</a></li>
             </ul>
         </div>
 
-        <!-- Contact column -->
+        <!-- Contact -->
         <div>
-            <h4 class="font-sans text-[10px] tracking-[.3em] mb-6" style="color:#C9A96E;">聯絡我們</h4>
-            <ul class="space-y-3">
-                <!-- CUSTOMIZE: replace @YOUR_LINE_ID and other details -->
-                <li class="flex gap-3">
-                    <span class="font-sans text-[10px] w-10 flex-shrink-0 mt-0.5" style="color:#C9A96E;">LINE</span>
+            <h4 class="font-sans" style="color:#C9A96E; font-size:10px; letter-spacing:.3em; margin-bottom:1.5rem;">聯絡我們</h4>
+            <ul style="list-style:none; padding:0; margin:0; display:flex; flex-direction:column; gap:.75rem;">
+                <!-- CUSTOMIZE: replace all placeholders below -->
+                <li class="flex" style="gap:.75rem;">
+                    <span class="font-sans" style="color:#C9A96E; font-size:10px; min-width:2.5rem; margin-top:.1rem;">LINE</span>
                     <span class="font-sans text-xs" style="color:rgba(240,232,213,.45);">@YOUR_LINE_ID</span>
                 </li>
-                <li class="flex gap-3">
-                    <span class="font-sans text-[10px] w-10 flex-shrink-0 mt-0.5" style="color:#C9A96E;">Email</span>
+                <li class="flex" style="gap:.75rem;">
+                    <span class="font-sans" style="color:#C9A96E; font-size:10px; min-width:2.5rem; margin-top:.1rem;">Email</span>
                     <span class="font-sans text-xs" style="color:rgba(240,232,213,.45);">contact@moroccoitual.com</span>
                 </li>
-                <li class="flex gap-3">
-                    <span class="font-sans text-[10px] w-10 flex-shrink-0 mt-0.5" style="color:#C9A96E;">服務</span>
+                <li class="flex" style="gap:.75rem;">
+                    <span class="font-sans" style="color:#C9A96E; font-size:10px; min-width:2.5rem; margin-top:.1rem;">服務</span>
                     <span class="font-sans text-xs" style="color:rgba(240,232,213,.45);">週一至週五 10:00–18:00</span>
                 </li>
             </ul>
@@ -697,14 +676,12 @@
     </div>
 
     <!-- Copyright bar -->
-    <div class="border-t px-6 py-5" style="border-color:rgba(201,169,110,.1);">
-        <div class="max-w-6xl mx-auto flex flex-col md:flex-row justify-between items-center gap-2">
+    <div style="border-top:1px solid rgba(201,169,110,.1); padding:1.25rem 1.5rem;">
+        <div class="max-w-6xl mx-auto flex flex-col md:flex-row justify-between items-center" style="gap:.5rem;">
             <p class="font-sans text-xs" style="color:rgba(240,232,213,.28);">
                 © 2025 Morocco Ritual. All rights reserved. 版權所有，翻印必究。
             </p>
-            <p class="font-sans text-xs" style="color:rgba(240,232,213,.18);">
-                Crafted with love · 以愛打造
-            </p>
+            <p class="font-sans text-xs" style="color:rgba(240,232,213,.18);">Crafted with love · 以愛打造</p>
         </div>
     </div>
 </footer>
@@ -715,20 +692,15 @@
 ══════════════════════════════════════════════ -->
 <script>
 // ================================================================
-// CONFIGURATION — update all values here before going live
+// CONFIGURATION — update these before going live
 // ================================================================
 const CONFIG = {
-    // CUSTOMIZE: Your LINE official account ID, e.g. "@abc1234d"
+    // CUSTOMIZE: your LINE official account ID, e.g. "@abc1234d"
     LINE_ID: '@YOUR_LINE_ID',
 
-    // Price per bottle in NTD
-    UNIT_PRICE: 2500,
-
-    // Allowed quantity range
-    QTY_MIN: 1,
-    QTY_MAX: 10,
-
-    // Product name embedded in the LINE order message
+    UNIT_PRICE:   2500,
+    QTY_MIN:      1,
+    QTY_MAX:      10,
     PRODUCT_NAME: '奢華身體護膚油 (100mL)'
 };
 
@@ -742,40 +714,29 @@ const totalPriceEl = document.getElementById('total-price');
 const decreaseBtn  = document.getElementById('qty-decrease');
 const increaseBtn  = document.getElementById('qty-increase');
 
-function formatNTD(amount) {
-    // Formats 2500 → "2,500"
-    return amount.toLocaleString('zh-TW');
-}
+function formatNTD(n) { return n.toLocaleString('zh-TW'); }
 
 function updateDisplay() {
     qtyDisplay.textContent   = quantity;
     totalPriceEl.textContent = formatNTD(quantity * CONFIG.UNIT_PRICE);
 
-    // Animate the total price to draw attention to the change
+    // Animate the total on change
     totalPriceEl.classList.remove('price-flash');
-    void totalPriceEl.offsetWidth; // force reflow to restart animation
+    void totalPriceEl.offsetWidth;
     totalPriceEl.classList.add('price-flash');
 
-    // Reflect limits on buttons
     decreaseBtn.disabled = quantity <= CONFIG.QTY_MIN;
     increaseBtn.disabled = quantity >= CONFIG.QTY_MAX;
 }
 
-decreaseBtn.addEventListener('click', () => {
-    if (quantity > CONFIG.QTY_MIN) { quantity--; updateDisplay(); }
-});
-
-increaseBtn.addEventListener('click', () => {
-    if (quantity < CONFIG.QTY_MAX) { quantity++; updateDisplay(); }
-});
+decreaseBtn.addEventListener('click', () => { if (quantity > CONFIG.QTY_MIN) { quantity--; updateDisplay(); } });
+increaseBtn.addEventListener('click', () => { if (quantity < CONFIG.QTY_MAX) { quantity++; updateDisplay(); } });
 
 // ================================================================
-// LINE CHECKOUT LOGIC
+// LINE CHECKOUT
 // ================================================================
 document.getElementById('line-checkout-btn').addEventListener('click', () => {
-    const total = quantity * CONFIG.UNIT_PRICE;
-
-    // Compose the Traditional Chinese order message
+    const total   = quantity * CONFIG.UNIT_PRICE;
     const message =
         `您好，Morocco Ritual！\n\n` +
         `我想訂購以下商品：\n\n` +
@@ -784,54 +745,48 @@ document.getElementById('line-checkout-btn').addEventListener('click', () => {
         `總金額：NT$ ${formatNTD(total)}\n\n` +
         `請問方便安排訂購嗎？謝謝！`;
 
-    // URL-encode so special characters are safely passed in the query string
-    const encodedMessage = encodeURIComponent(message);
-
-    // LINE deep-link format: opens the chat with the pre-filled message
-    // CUSTOMIZE: CONFIG.LINE_ID must be set to your real LINE ID (e.g. "@abc1234d")
-    const lineURL = `https://line.me/R/ti/p/${CONFIG.LINE_ID}?text=${encodedMessage}`;
-
-    window.location.href = lineURL;
+    // CUSTOMIZE: CONFIG.LINE_ID must match your real LINE official account ID
+    window.location.href =
+        `https://line.me/R/ti/p/${CONFIG.LINE_ID}?text=${encodeURIComponent(message)}`;
 });
 
 // ================================================================
-// NAVBAR — transparent over hero, opaque on scroll
+// NAVBAR — transparent on hero, opaque on scroll
 // ================================================================
-const navbar    = document.getElementById('navbar');
-const logoMain  = document.getElementById('logo-main');
-const logoSub   = document.getElementById('logo-sub');
-const navLinks  = [
-    document.getElementById('nav-link-1'),
-    document.getElementById('nav-link-2')
-];
+const navbar   = document.getElementById('navbar');
+const logoMain = document.getElementById('logo-main');
+const navLink1 = document.getElementById('nav-link-1');
+const navLink2 = document.getElementById('nav-link-2');
 
-function applyNavStyle(scrolled) {
+function setNavScrolled(scrolled) {
     if (scrolled) {
         navbar.classList.add('nav-glass');
         logoMain.style.color = '#2C2C2C';
-        navLinks.forEach(a => a && (a.style.color = '#2C2C2C'));
+        if (navLink1) navLink1.style.color = '#2C2C2C';
+        if (navLink2) navLink2.style.color = '#2C2C2C';
     } else {
         navbar.classList.remove('nav-glass');
         logoMain.style.color = '#F0E8D5';
-        navLinks.forEach(a => a && (a.style.color = '#F0E8D5'));
+        if (navLink1) navLink1.style.color = '#F0E8D5';
+        if (navLink2) navLink2.style.color = '#F0E8D5';
     }
 }
-
-window.addEventListener('scroll', () => applyNavStyle(window.scrollY > 70), { passive: true });
-applyNavStyle(false); // initial state
+window.addEventListener('scroll', () => setNavScrolled(window.scrollY > 70), { passive: true });
+setNavScrolled(false);
 
 // ================================================================
-// MOBILE MENU TOGGLE
+// MOBILE MENU
 // ================================================================
 const hamburger  = document.getElementById('hamburger');
 const mobileMenu = document.getElementById('mobile-menu');
 
-hamburger.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
-
-function closeMobileMenu() { mobileMenu.classList.add('hidden'); }
+hamburger.addEventListener('click', () => {
+    mobileMenu.classList.toggle('mobile-hidden');
+});
+function closeMobileMenu() { mobileMenu.classList.add('mobile-hidden'); }
 
 // ================================================================
-// SCROLL-REVEAL via IntersectionObserver
+// SCROLL-REVEAL
 // ================================================================
 const revealObserver = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
@@ -844,12 +799,12 @@ const revealObserver = new IntersectionObserver((entries) => {
 
 document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
 
-// ================================================================
-// FOOTER LINK HOVER COLOUR (avoids inline onmouseover in HTML)
-// ================================================================
-document.querySelectorAll('.footer-link').forEach(link => {
-    link.addEventListener('mouseenter', () => link.style.color = '#C9A96E');
-    link.addEventListener('mouseleave', () => link.style.color = 'rgba(240,232,213,.45)');
+// Smooth anchor scrolling
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+        const target = document.querySelector(a.getAttribute('href'));
+        if (target) { e.preventDefault(); target.scrollIntoView({ behavior: 'smooth' }); }
+    });
 });
 </script>
 
